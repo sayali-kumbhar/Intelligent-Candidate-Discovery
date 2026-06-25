@@ -1,0 +1,55 @@
+team_name: "your-team-name"
+
+primary_contact:
+  name: "Your Name"
+  email: "your@email.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Your Name"
+    email: "your@email.com"
+    role: "Solo — ML Engineer / Builder"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local CPU machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "macOS / Ubuntu 22.04"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion and code review.
+  Used Copilot for autocomplete during development.
+  No candidate data was fed to any external LLM.
+  All scoring is deterministic, rule-based, and CPU-only.
+
+methodology_summary: |
+  Hybrid scoring engine with 5 weighted components:
+  skills match (35%), career trajectory (30%), experience fit (15%),
+  location/availability (10%), education (5%) — multiplied by a
+  behavioral engagement multiplier derived from all 23 Redrob signals.
+  Honeypot detection via timeline impossibility, endorsement vacuum,
+  and title-skills mismatch. No GPU, no external APIs, ~50s for 100K
+  candidates on CPU. Career trajectory and endorsement-weighted skill
+  trust are the primary differentiators vs naive keyword matching.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
